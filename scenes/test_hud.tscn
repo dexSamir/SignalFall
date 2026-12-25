@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://c7khce7vmcflh"]
+
+[ext_resource type="Script" uid="uid://cju6nnr8pxpfn" path="res://scripts/ui/test_hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://d3tp6xc8l1bk5" path="res://scripts/ui/virtual_joystick.gd" id="2_joy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.07, 0.11, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.75, 0.95, 0.45)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.92, 0.28, 0.28, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_fill"]
+bg_color = Color(0.32, 0.88, 1, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="TestHUD" type="CanvasLayer" unique_id=2139046794]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="." unique_id=894528292]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="PanelContainer" parent="Root" unique_id=848908576]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 44.0
+offset_right = -28.0
+offset_bottom = 282.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopBar" unique_id=338976551]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Row" type="HBoxContainer" parent="Root/TopBar/VBox" unique_id=489166464]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="GenLabel" type="Label" parent="Root/TopBar/VBox/Row" unique_id=1952758550]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "GEN: 0/3"
+
+[node name="EvacLabel" type="Label" parent="Root/TopBar/VBox/Row" unique_id=1087369594]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "EVAK: GÖZLƏ"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="Root/TopBar/VBox/Row" unique_id=212696252]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "00:00"
+horizontal_alignment = 2
+
+[node name="StatsRow" type="HBoxContainer" parent="Root/TopBar/VBox" unique_id=1664253193]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="HPBar" type="ProgressBar" parent="Root/TopBar/VBox/StatsRow" unique_id=1221689596]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="WaveKillLabel" type="Label" parent="Root/TopBar/VBox/StatsRow" unique_id=2016396679]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "DALĞA: 1  |  KILL: 0"
+horizontal_alignment = 2
+
+[node name="XPRow" type="HBoxContainer" parent="Root/TopBar/VBox" unique_id=436278425]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="LevelLabel" type="Label" parent="Root/TopBar/VBox/XPRow" unique_id=22413249]
+custom_minimum_size = Vector2(88, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "LV 1"
+
+[node name="XPBar" type="ProgressBar" parent="Root/TopBar/VBox/XPRow" unique_id=1643884017]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_xp_fill")
+show_percentage = false
+
+[node name="WeaponLabel" type="Label" parent="Root/TopBar/VBox" unique_id=424199724]
+modulate = Color(0.95, 0.88, 0.45, 0.95)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "SİLAH: Pulse L1"
+
+[node name="DebugLabel" type="Label" parent="Root/TopBar/VBox" unique_id=1193269402]
+modulate = Color(0.72, 0.85, 0.96, 0.92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "FPS:0 | Zombi:0 | Gem:0 | QARANLIQ | Hazır"
+
+[node name="VirtualJoystick" type="Control" parent="Root" unique_id=651733075]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -380.0
+offset_right = 380.0
+offset_bottom = -40.0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("2_joy")
+
+[node name="DashButton" type="Button" parent="Root" unique_id=1581767229]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -258.0
+offset_top = -278.0
+offset_right = -42.0
+offset_bottom = -62.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "DASH
+FƏNƏR"
+
+[node name="WeaponTestButton" type="Button" parent="Root" unique_id=581178112]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -248.0
+offset_top = 298.0
+offset_right = -28.0
+offset_bottom = 368.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "SİLAH TEST +"
+
+[node name="ToastPanel" type="PanelContainer" parent="Root" unique_id=237133671]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -410.0
+offset_top = 384.0
+offset_right = 410.0
+offset_bottom = 454.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="ToastLabel" type="Label" parent="Root/ToastPanel" unique_id=847391943]
+modulate = Color(0.45, 0.94, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "NOT TAPILDI"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultPanel" type="PanelContainer" parent="Root" unique_id=1518256851]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -175.0
+offset_right = 410.0
+offset_bottom = 175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Root/ResultPanel" unique_id=2100954419]
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="ResultBody" type="Label" parent="Root/ResultPanel/VBox" unique_id=1258472128]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "EVAKUASIYA TAMAMLANDI"
+horizontal_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="Root/ResultPanel/VBox" unique_id=752811016]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="Root/ResultPanel/VBox/ButtonRow" unique_id=1631263759]
+custom_minimum_size = Vector2(280, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Yenidən Başla"
+
+[node name="MenuButton" type="Button" parent="Root/ResultPanel/VBox/ButtonRow" unique_id=1664108593]
+custom_minimum_size = Vector2(280, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Menyuya Qayıt"

@@ -1,0 +1,177 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/blackout_district.gd" id="1_map"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/generator_beacon.tscn" id="3_gen"]
+[ext_resource type="Script" path="res://scripts/core/evac_zone.gd" id="4_evac"]
+[ext_resource type="Script" path="res://scripts/combat/follow_camera.gd" id="5_cam"]
+[ext_resource type="PackedScene" path="res://scenes/test_hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://scripts/combat/damage_numbers.gd" id="7_dmg"]
+[ext_resource type="Script" path="res://scripts/combat/xp_gem_manager.gd" id="8_xp"]
+[ext_resource type="Script" path="res://scripts/combat/enemy_horde_manager.gd" id="9_horde"]
+[ext_resource type="Script" path="res://scripts/combat/weapon_manager.gd" id="10_weapons"]
+[ext_resource type="PackedScene" path="res://scenes/level_up_overlay.tscn" id="11_lvlup"]
+[ext_resource type="Script" path="res://scripts/combat/companion_bot.gd" id="12_bot"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dusk"]
+sky_top_color = Color(0.24, 0.48, 0.78, 1)
+sky_horizon_color = Color(0.95, 0.68, 0.42, 1)
+ground_horizon_color = Color(0.76, 0.56, 0.38, 1)
+ground_bottom_color = Color(0.32, 0.28, 0.22, 1)
+sun_angle_max = 28.0
+
+[sub_resource type="Sky" id="Sky_dusk"]
+sky_material = SubResource("ProceduralSkyMaterial_dusk")
+
+[sub_resource type="Environment" id="Environment_dusk"]
+background_mode = 2
+sky = SubResource("Sky_dusk")
+ambient_light_source = 2
+ambient_light_color = Color(0.58, 0.62, 0.68, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.26
+glow_strength = 0.72
+glow_bloom = 0.08
+glow_blend_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.88, 0.72, 0.52, 1)
+fog_density = 0.22
+fog_depth_begin = 22.0
+fog_depth_end = 68.0
+volumetric_fog_enabled = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_evac"]
+height = 2.4
+radius = 3.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_evac_pillar"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.25, 0.32, 0.42, 0.08)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_evac_pillar"]
+top_radius = 1.6
+bottom_radius = 1.6
+height = 7.0
+radial_segments = 24
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_evac_outer"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.4, 0.48, 0.6, 0.22)
+
+[sub_resource type="TorusMesh" id="TorusMesh_evac_outer"]
+inner_radius = 3.55
+outer_radius = 3.85
+rings = 48
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_evac_progress"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.32, 1.45, 0.82, 0.78)
+
+[sub_resource type="TorusMesh" id="TorusMesh_evac_progress"]
+inner_radius = 0.88
+outer_radius = 1.0
+rings = 32
+ring_segments = 8
+
+[node name="BlackoutDistrict" type="Node3D"]
+script = ExtResource("1_map")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_dusk")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.72, 0.62, 0)
+light_color = Color(1, 0.88, 0.68, 1)
+light_energy = 1.65
+shadow_enabled = true
+shadow_bias = 0.05
+
+[node name="EnvironmentGeo" type="Node3D" parent="."]
+
+[node name="Generators" type="Node3D" parent="."]
+
+[node name="GenWestDepot" parent="Generators" instance=ExtResource("3_gen")]
+position = Vector3(-14, 0, -4)
+generator_id = "gen_west_depot"
+
+[node name="GenEastSubstation" parent="Generators" instance=ExtResource("3_gen")]
+position = Vector3(14, 0, -4)
+generator_id = "gen_east_substation"
+
+[node name="GenNorthRelay" parent="Generators" instance=ExtResource("3_gen")]
+position = Vector3(0, 0, -13)
+generator_id = "gen_north_relay"
+
+[node name="EvacZone" type="Area3D" parent="."]
+position = Vector3(0, 0, -22)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("4_evac")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EvacZone"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("CylinderShape3D_evac")
+
+[node name="PillarMesh" type="MeshInstance3D" parent="EvacZone"]
+position = Vector3(0, 3.5, 0)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_evac_pillar")
+mesh = SubResource("CylinderMesh_evac_pillar")
+
+[node name="OuterRing" type="MeshInstance3D" parent="EvacZone"]
+position = Vector3(0, 0.06, 0)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_evac_outer")
+mesh = SubResource("TorusMesh_evac_outer")
+
+[node name="ProgressRing" type="MeshInstance3D" parent="EvacZone"]
+visible = false
+position = Vector3(0, 0.1, 0)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_evac_progress")
+mesh = SubResource("TorusMesh_evac_progress")
+
+[node name="EvacLight" type="OmniLight3D" parent="EvacZone"]
+position = Vector3(0, 2.6, 0)
+light_color = Color(0.35, 0.45, 0.6, 1)
+light_energy = 0.25
+shadow_enabled = false
+omni_range = 4.0
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0, 4)
+
+[node name="CompanionBot" type="Node3D" parent="."]
+script = ExtResource("12_bot")
+
+[node name="DamageNumbers" type="Node3D" parent="."]
+script = ExtResource("7_dmg")
+
+[node name="XPGemManager" type="Node3D" parent="."]
+script = ExtResource("8_xp")
+
+[node name="EnemyHordeManager" type="Node3D" parent="."]
+script = ExtResource("9_horde")
+
+[node name="WeaponManager" type="Node3D" parent="."]
+script = ExtResource("10_weapons")
+
+[node name="FollowCamera" type="Camera3D" parent="."]
+current = true
+fov = 42.0
+script = ExtResource("5_cam")
+target_path = NodePath("../Player")
+
+[node name="TestHUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="LevelUpOverlay" parent="." instance=ExtResource("11_lvlup")]

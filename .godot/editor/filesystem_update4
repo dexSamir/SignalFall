@@ -1,0 +1,6 @@
+res://scenes/blackout_district.tscn
+res://scenes/generator_beacon.tscn
+res://scenes/level_up_overlay.tscn
+res://scenes/main_menu.tscn
+res://scenes/player.tscn
+res://scenes/test_hud.tscn

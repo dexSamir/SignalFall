@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cpj0dhobk5ab5"]
+
+[ext_resource type="Script" uid="uid://doeu7nj8pf32p" path="res://scripts/ui/level_up_overlay.gd" id="1_lvl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+bg_color = Color(0.08, 0.1, 0.15, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.72, 0.25, 0.78)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="LevelUpOverlay" type="CanvasLayer" unique_id=2091059160]
+process_mode = 3
+layer = 20
+script = ExtResource("1_lvl")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=389762218]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.055, 0.82)
+
+[node name="CenterMargin" type="MarginContainer" parent="Backdrop" unique_id=397172565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 120
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 120
+
+[node name="VBox" type="VBoxContainer" parent="Backdrop/CenterMargin" unique_id=739845130]
+layout_mode = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="HeaderPanel" type="PanelContainer" parent="Backdrop/CenterMargin/VBox" unique_id=1336708837]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="HeaderVBox" type="VBoxContainer" parent="Backdrop/CenterMargin/VBox/HeaderPanel" unique_id=1330610532]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="Backdrop/CenterMargin/VBox/HeaderPanel/HeaderVBox" unique_id=346314068]
+modulate = Color(0.98, 0.78, 0.28, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "SƏVİYYƏ ARTDI!"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Backdrop/CenterMargin/VBox/HeaderPanel/HeaderVBox" unique_id=1673051090]
+modulate = Color(0.76, 0.84, 0.94, 0.95)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Bir güclənmə kartı seç"
+horizontal_alignment = 1
+
+[node name="CardsContainer" type="VBoxContainer" parent="Backdrop/CenterMargin/VBox" unique_id=2003594627]
+layout_mode = 2
+theme_override_constants/separation = 22

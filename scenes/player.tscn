@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://cfm6odwleq6sw"]
+
+[ext_resource type="Script" uid="uid://ux5vjff0f8n3" path="res://scripts/combat/player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="Gradient" id="Gradient_blob"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0.62, 0, 0, 0, 0.28, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_blob"]
+gradient = SubResource("Gradient_blob")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blob"]
+transparency = 1
+depth_draw_mode = 2
+shading_mode = 0
+albedo_texture = SubResource("GradientTexture2D_blob")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_blob"]
+size = Vector2(1.75, 1.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_burst"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.52, 0.94, 1, 0.72)
+
+[sub_resource type="TorusMesh" id="TorusMesh_burst"]
+inner_radius = 0.86
+rings = 32
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_suit"]
+albedo_color = Color(0.18, 0.22, 0.28, 1)
+metallic = 0.22
+roughness = 0.62
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.36
+height = 1.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_shoulders"]
+size = Vector3(0.92, 0.32, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_backpack"]
+size = Vector3(0.5, 0.62, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_accent"]
+albedo_color = Color(0.42, 0.92, 1, 1)
+emission_enabled = true
+emission = Color(0.32, 0.88, 1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_visor"]
+size = Vector3(0.44, 0.14, 0.14)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lamp"]
+top_radius = 0.08
+bottom_radius = 0.09
+height = 0.36
+radial_segments = 12
+
+[sub_resource type="Shader" id="Shader_beam"]
+code = "shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled;
+
+uniform vec4 cone_color : source_color = vec4(1.0, 0.92, 0.72, 1.0);
+uniform float intensity : hint_range(0.0, 1.0) = 0.06;
+uniform float half_height = 5.3;
+
+varying float v_t;
+
+void vertex() {
+	v_t = clamp((half_height - VERTEX.y) / (2.0 * half_height), 0.0, 1.0);
+}
+
+void fragment() {
+	float forward_fade = pow(1.0 - v_t, 1.75);
+	float edge = pow(clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0), 1.1);
+	ALBEDO = cone_color.rgb;
+	ALPHA = clamp(forward_fade * (0.4 + 0.6 * edge) * intensity, 0.0, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_beam"]
+render_priority = 0
+shader = SubResource("Shader_beam")
+shader_parameter/cone_color = Color(0.75, 0.9, 1, 1)
+shader_parameter/intensity = 0.16
+shader_parameter/half_height = 5.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cone"]
+top_radius = 0.16
+bottom_radius = 4.9
+height = 10.6
+radial_segments = 24
+cap_top = false
+cap_bottom = false
+
+[node name="Player" type="CharacterBody3D" unique_id=1504628596]
+collision_layer = 2
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1847925141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="BlobShadow" type="MeshInstance3D" parent="." unique_id=470725073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+material_override = SubResource("StandardMaterial3D_blob")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_blob")
+
+[node name="BurstRing" type="MeshInstance3D" parent="." unique_id=442934148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_burst")
+cast_shadow = 0
+mesh = SubResource("TorusMesh_burst")
+
+[node name="VisualPivot" type="Node3D" parent="." unique_id=498295071]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualPivot" unique_id=200476895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+material_override = SubResource("StandardMaterial3D_suit")
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="ShouldersMesh" type="MeshInstance3D" parent="VisualPivot" unique_id=79787699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
+material_override = SubResource("StandardMaterial3D_suit")
+mesh = SubResource("BoxMesh_shoulders")
+
+[node name="BackpackMesh" type="MeshInstance3D" parent="VisualPivot" unique_id=2018028282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0.32)
+material_override = SubResource("StandardMaterial3D_suit")
+mesh = SubResource("BoxMesh_backpack")
+
+[node name="BackpackStrip" type="MeshInstance3D" parent="VisualPivot" unique_id=1031381289]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.45, 0, 1.08, 0.48)
+material_override = SubResource("StandardMaterial3D_accent")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_visor")
+
+[node name="VisorMesh" type="MeshInstance3D" parent="VisualPivot" unique_id=1260450746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, -0.32)
+material_override = SubResource("StandardMaterial3D_accent")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_visor")
+
+[node name="FlashlightBody" type="MeshInstance3D" parent="VisualPivot" unique_id=1194948143]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -1, 0, 1, 3.1391647e-07, 0.42, 1.05, -0.32)
+material_override = SubResource("StandardMaterial3D_suit")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_lamp")
+
+[node name="Flashlight" type="SpotLight3D" parent="VisualPivot" unique_id=1387488470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.05, -0.52)
+light_color = Color(1, 0.96, 0.84, 1)
+light_energy = 1.6
+shadow_enabled = false
+spot_range = 14.0
+spot_attenuation = 1.1
+spot_angle = 32.0
+
+[node name="FlashlightCone" type="MeshInstance3D" parent="VisualPivot" unique_id=182482500]
+transform = Transform3D(1, 0, 0, 0, 3.1391647e-07, -0.06, 0, 1, 1.8834989e-08, 0.42, 0.42, -5.85)
+material_override = SubResource("ShaderMaterial_beam")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_cone")
